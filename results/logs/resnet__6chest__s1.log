@@ -1,0 +1,21 @@
+resnet 6chest s1 ep1/20 loss 0.2139 val 0.8735 2s
+resnet 6chest s1 ep2/20 loss 0.1538 val 0.8758 4s
+resnet 6chest s1 ep3/20 loss 0.1438 val 0.8882 6s
+resnet 6chest s1 ep4/20 loss 0.1379 val 0.8905 8s
+resnet 6chest s1 ep5/20 loss 0.1332 val 0.9010 9s
+resnet 6chest s1 ep6/20 loss 0.1291 val 0.8975 11s
+resnet 6chest s1 ep7/20 loss 0.1257 val 0.9047 13s
+resnet 6chest s1 ep8/20 loss 0.1229 val 0.9061 15s
+resnet 6chest s1 ep9/20 loss 0.1199 val 0.9013 16s
+resnet 6chest s1 ep10/20 loss 0.1178 val 0.9091 18s
+resnet 6chest s1 ep11/20 loss 0.1156 val 0.9056 20s
+resnet 6chest s1 ep12/20 loss 0.1132 val 0.9107 22s
+resnet 6chest s1 ep13/20 loss 0.1105 val 0.9109 23s
+resnet 6chest s1 ep14/20 loss 0.1079 val 0.9132 25s
+resnet 6chest s1 ep15/20 loss 0.1054 val 0.9118 27s
+resnet 6chest s1 ep16/20 loss 0.1028 val 0.9146 28s
+resnet 6chest s1 ep17/20 loss 0.0997 val 0.9158 30s
+resnet 6chest s1 ep18/20 loss 0.0979 val 0.9163 32s
+resnet 6chest s1 ep19/20 loss 0.0955 val 0.9170 34s
+resnet 6chest s1 ep20/20 loss 0.0944 val 0.9172 35s
+DONE runs_final/resnet__6chest__s1.npz device cuda best epoch 20 val 0.9172 params 1974060

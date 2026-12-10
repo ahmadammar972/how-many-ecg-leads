@@ -1,0 +1,21 @@
+inception 6limb s0 ep1/20 loss 0.4178 val 0.8364 4s
+inception 6limb s0 ep2/20 loss 0.1746 val 0.8659 8s
+inception 6limb s0 ep3/20 loss 0.1490 val 0.8757 12s
+inception 6limb s0 ep4/20 loss 0.1408 val 0.8751 16s
+inception 6limb s0 ep5/20 loss 0.1349 val 0.8872 20s
+inception 6limb s0 ep6/20 loss 0.1314 val 0.8888 24s
+inception 6limb s0 ep7/20 loss 0.1282 val 0.8780 28s
+inception 6limb s0 ep8/20 loss 0.1254 val 0.8886 32s
+inception 6limb s0 ep9/20 loss 0.1234 val 0.8932 36s
+inception 6limb s0 ep10/20 loss 0.1215 val 0.9001 40s
+inception 6limb s0 ep11/20 loss 0.1200 val 0.9014 44s
+inception 6limb s0 ep12/20 loss 0.1180 val 0.9011 47s
+inception 6limb s0 ep13/20 loss 0.1161 val 0.9036 51s
+inception 6limb s0 ep14/20 loss 0.1146 val 0.9036 55s
+inception 6limb s0 ep15/20 loss 0.1128 val 0.9053 59s
+inception 6limb s0 ep16/20 loss 0.1114 val 0.9073 63s
+inception 6limb s0 ep17/20 loss 0.1096 val 0.9067 67s
+inception 6limb s0 ep18/20 loss 0.1083 val 0.9078 71s
+inception 6limb s0 ep19/20 loss 0.1067 val 0.9080 75s
+inception 6limb s0 ep20/20 loss 0.1066 val 0.9085 79s
+DONE runs_final/inception__6limb__s0.npz device cuda best epoch 20 val 0.9085 params 477868

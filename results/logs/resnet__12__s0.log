@@ -1,0 +1,21 @@
+resnet 12 s0 ep1/20 loss 0.2015 val 0.8943 2s
+resnet 12 s0 ep2/20 loss 0.1398 val 0.9058 4s
+resnet 12 s0 ep3/20 loss 0.1299 val 0.9113 6s
+resnet 12 s0 ep4/20 loss 0.1247 val 0.9142 8s
+resnet 12 s0 ep5/20 loss 0.1197 val 0.9180 9s
+resnet 12 s0 ep6/20 loss 0.1162 val 0.9158 11s
+resnet 12 s0 ep7/20 loss 0.1122 val 0.9242 13s
+resnet 12 s0 ep8/20 loss 0.1093 val 0.9190 15s
+resnet 12 s0 ep9/20 loss 0.1062 val 0.9183 17s
+resnet 12 s0 ep10/20 loss 0.1038 val 0.9271 18s
+resnet 12 s0 ep11/20 loss 0.1017 val 0.9284 20s
+resnet 12 s0 ep12/20 loss 0.0988 val 0.9288 22s
+resnet 12 s0 ep13/20 loss 0.0963 val 0.9319 24s
+resnet 12 s0 ep14/20 loss 0.0936 val 0.9349 25s
+resnet 12 s0 ep15/20 loss 0.0911 val 0.9341 27s
+resnet 12 s0 ep16/20 loss 0.0885 val 0.9357 29s
+resnet 12 s0 ep17/20 loss 0.0856 val 0.9361 31s
+resnet 12 s0 ep18/20 loss 0.0831 val 0.9379 33s
+resnet 12 s0 ep19/20 loss 0.0805 val 0.9373 34s
+resnet 12 s0 ep20/20 loss 0.0797 val 0.9375 36s
+DONE runs_final/resnet__12__s0.npz device cuda best epoch 18 val 0.9379 params 1979820

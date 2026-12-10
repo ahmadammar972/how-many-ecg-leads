@@ -1,0 +1,21 @@
+resnet I_II_III_V2 s0 ep1/20 loss 0.2062 val 0.8764 2s
+resnet I_II_III_V2 s0 ep2/20 loss 0.1443 val 0.8893 4s
+resnet I_II_III_V2 s0 ep3/20 loss 0.1340 val 0.8913 6s
+resnet I_II_III_V2 s0 ep4/20 loss 0.1292 val 0.8881 8s
+resnet I_II_III_V2 s0 ep5/20 loss 0.1248 val 0.8976 9s
+resnet I_II_III_V2 s0 ep6/20 loss 0.1217 val 0.8991 11s
+resnet I_II_III_V2 s0 ep7/20 loss 0.1179 val 0.9092 13s
+resnet I_II_III_V2 s0 ep8/20 loss 0.1151 val 0.9016 15s
+resnet I_II_III_V2 s0 ep9/20 loss 0.1127 val 0.8990 16s
+resnet I_II_III_V2 s0 ep10/20 loss 0.1104 val 0.9083 18s
+resnet I_II_III_V2 s0 ep11/20 loss 0.1084 val 0.9121 20s
+resnet I_II_III_V2 s0 ep12/20 loss 0.1060 val 0.9140 22s
+resnet I_II_III_V2 s0 ep13/20 loss 0.1038 val 0.9184 23s
+resnet I_II_III_V2 s0 ep14/20 loss 0.1010 val 0.9185 25s
+resnet I_II_III_V2 s0 ep15/20 loss 0.0989 val 0.9177 27s
+resnet I_II_III_V2 s0 ep16/20 loss 0.0966 val 0.9204 29s
+resnet I_II_III_V2 s0 ep17/20 loss 0.0938 val 0.9206 31s
+resnet I_II_III_V2 s0 ep18/20 loss 0.0915 val 0.9224 32s
+resnet I_II_III_V2 s0 ep19/20 loss 0.0897 val 0.9226 34s
+resnet I_II_III_V2 s0 ep20/20 loss 0.0887 val 0.9226 36s
+DONE runs_final/resnet__I_II_III_V2__s0.npz device cuda best epoch 20 val 0.9226 params 1972140

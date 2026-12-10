@@ -1,0 +1,430 @@
+\documentclass[journal,onecolumn]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title{Online Material for ``How Many ECG Leads Are Enough? Deep Networks, Interpretable Templates, and a Training-Free Reader, From Benchmark to Wearable Patch''}
+\author{Ahmad Mousa and Khalid Elgazzar}
+\maketitle
+
+Tables and figures are numbered as cited in the paper. Code, predictions and the app demo are in the same repository: \url{https://github.com/ahmadammar972/how-many-ecg-leads}.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{The 20 conditions harmonized between PTB-XL and Chapman-Shaoxing-Ningbo, chosen before testing as the PTB-XL labels with a one-to-one SNOMED-CT code present in at least 200 Chapman records (AF and flutter merged). Positives in the PTB-XL test fold and in Chapman (45{,}150 records).}\label{tab:s1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{PTB-XL} & \textbf{SNOMED-CT} & \textbf{PTB-XL test} & \textbf{Chapman} \\
+\midrule
+AF or flutter & AFIB, AFLT & 164889003, 164890007 & 157 & 9{,}840 \\
+Sinus tachycardia & STACH & 427084000 & 82 & 7{,}254 \\
+Sinus bradycardia & SBRAD & 426177001 & 64 & 16{,}559 \\
+Sinus arrhythmia & SARRH & 427393009 & 77 & 2{,}550 \\
+Sinus rhythm & SR & 426783006 & 1674 & 8{,}125 \\
+Paced rhythm & PACE & 10370003 & 28 & 1{,}181 \\
+First-degree AV block & 1AVB & 270492004 & 79 & 1{,}140 \\
+Left anterior fascicular block & LAFB & 445118002 & 162 & 380 \\
+Premature ventricular complex & PVC & 427172004 & 114 & 1{,}091 \\
+Premature atrial complex & PAC & 284470004 & 40 & 1{,}312 \\
+Long QT & LNGQT & 111975006 & 11 & 394 \\
+Abnormal Q wave & QWAVE & 164917005 & 55 & 1{,}063 \\
+ST depression & STD & 429622005 & 101 & 1{,}668 \\
+T-wave inversion & INVT & 59931005 & 29 & 2{,}877 \\
+Low QRS voltage & LVOLT & 251146004 & 18 & 1{,}043 \\
+Complete LBBB & CLBBB & 733534002 & 54 & 213 \\
+Complete RBBB & CRBBB & 713427006 & 54 & 1{,}096 \\
+Incomplete RBBB & IRBBB & 713426002 & 112 & 246 \\
+LV hypertrophy & LVH & 164873001 & 214 & 647 \\
+Nonspecific intraventricular conduction delay & IVCD & 698252002 & 79 & 771 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{table*}[!htbp]
+\centering\footnotesize
+\caption{Lead-information ablation: superclass macro-AUC loss compared with the same model on 12 leads (95\% CI), PTB-XL test fold. Lead dropout: one network per seed trained on 12-lead input with a randomly drawn lead set (each of the nine sets with probability 1/9, drawn per example and batch) and the other leads zeroed. Masked: the retrained 12-lead network tested with the missing leads set to zero.}\label{tab:4}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Leads} & \textbf{\begin{tabular}[t]{@{}c@{}}ResNet \\ retrained\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}ResNet \\ lead dropout\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}InceptionTime \\ retrained\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}InceptionTime \\ lead dropout\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}GaussBoost \\ retrained\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}GaussBoost \\ single model\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}ResNet \\ masked\end{tabular}} \\
+\midrule
+6 limb & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.028 \\ \scriptsize(0.023--0.033)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.032 \\ \scriptsize(0.027--0.038)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.028 \\ \scriptsize(0.022--0.033)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.028 \\ \scriptsize(0.023--0.033)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.194 \\ \scriptsize(0.181--0.207)\end{tabular} \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.024 \\ \scriptsize(0.019--0.029)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.023 \\ \scriptsize(0.018--0.028)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.022 \\ \scriptsize(0.018--0.027)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.023 \\ \scriptsize(0.018--0.028)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.027 \\ \scriptsize(0.022--0.032)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.029 \\ \scriptsize(0.023--0.034)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.081 \\ \scriptsize(0.072--0.090)\end{tabular} \\
+4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.013 \\ \scriptsize(0.010--0.017)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.008--0.015)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.014 \\ \scriptsize(0.010--0.018)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.007--0.014)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.025 \\ \scriptsize(0.021--0.030)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.017 \\ \scriptsize(0.014--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.209 \\ \scriptsize(0.198--0.220)\end{tabular} \\
+3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.014 \\ \scriptsize(0.011--0.018)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.012 \\ \scriptsize(0.009--0.016)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.015 \\ \scriptsize(0.011--0.019)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.008--0.015)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.028 \\ \scriptsize(0.023--0.033)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.016--0.023)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.248 \\ \scriptsize(0.237--0.260)\end{tabular} \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.030 \\ \scriptsize(0.025--0.036)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.027--0.038)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.029 \\ \scriptsize(0.024--0.034)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.043 \\ \scriptsize(0.037--0.049)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.032 \\ \scriptsize(0.027--0.038)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.387 \\ \scriptsize(0.373--0.401)\end{tabular} \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.058 \\ \scriptsize(0.051--0.066)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.059 \\ \scriptsize(0.051--0.067)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.058 \\ \scriptsize(0.051--0.066)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.060 \\ \scriptsize(0.052--0.068)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.075 \\ \scriptsize(0.067--0.084)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.068 \\ \scriptsize(0.060--0.077)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.331 \\ \scriptsize(0.317--0.344)\end{tabular} \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.071 \\ \scriptsize(0.063--0.079)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.070 \\ \scriptsize(0.062--0.079)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.070 \\ \scriptsize(0.063--0.079)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.069 \\ \scriptsize(0.060--0.077)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.084 \\ \scriptsize(0.075--0.094)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.078 \\ \scriptsize(0.068--0.086)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.431 \\ \scriptsize(0.417--0.447)\end{tabular} \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.093 \\ \scriptsize(0.083--0.103)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.088 \\ \scriptsize(0.079--0.097)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.093 \\ \scriptsize(0.084--0.103)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.088 \\ \scriptsize(0.080--0.098)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.098 \\ \scriptsize(0.089--0.108)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.090 \\ \scriptsize(0.081--0.099)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.473 \\ \scriptsize(0.459--0.487)\end{tabular} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\begin{table*}[!htbp]
+\centering\footnotesize
+\caption{GaussScore operating points, with thresholds fixed at percentiles of the score on normal training records (95\% CI). Specificity is measured on normal-only test records; sensitivity on abnormal records and on MI records.}\label{tab:6}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Leads} & \textbf{Nominal specificity} & \textbf{\begin{tabular}[t]{@{}c@{}}Specificity \\ PTB-XL normal\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Sensitivity \\ any abnormality\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Sensitivity \\ MI\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Specificity \\ PTB healthy\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Sensitivity \\ PTB MI\end{tabular}} \\
+\midrule
+12 & 90\% & 92\% (90\%--93\%) & 60\% (57\%--62\%) & 65\% (61\%--69\%) & 82\% (72\%--92\%) & 77\% (70\%--83\%) \\
+12 & 95\% & 96\% (95\%--97\%) & 46\% (43\%--49\%) & 54\% (50\%--59\%) & 91\% (83\%--98\%) & 66\% (58\%--73\%) \\
+12 & 97.5\% & 98\% (97\%--99\%) & 34\% (31\%--37\%) & 42\% (38\%--47\%) & 95\% (89\%--100\%) & 54\% (45\%--61\%) \\
+3: I, II, V2 & 90\% & 93\% (91\%--94\%) & 53\% (50\%--56\%) & 60\% (56\%--65\%) & 85\% (75\%--95\%) & 68\% (62\%--74\%) \\
+3: I, II, V2 & 95\% & 96\% (95\%--98\%) & 37\% (34\%--40\%) & 46\% (42\%--51\%) & 92\% (85\%--99\%) & 54\% (47\%--61\%) \\
+3: I, II, V2 & 97.5\% & 98\% (97\%--99\%) & 26\% (23\%--29\%) & 34\% (29\%--38\%) & 94\% (86\%--100\%) & 40\% (34\%--47\%) \\
+1: II & 90\% & 92\% (90\%--93\%) & 55\% (52\%--58\%) & 60\% (55\%--64\%) & 92\% (86\%--97\%) & 64\% (57\%--72\%) \\
+1: II & 95\% & 96\% (94\%--97\%) & 37\% (34\%--39\%) & 43\% (39\%--48\%) & 98\% (94\%--100\%) & 50\% (43\%--57\%) \\
+1: II & 97.5\% & 98\% (97\%--99\%) & 24\% (22\%--27\%) & 32\% (28\%--36\%) & 98\% (94\%--100\%) & 37\% (30\%--43\%) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering\footnotesize
+\caption{Gaussian-template attribution on 12 leads, at 100 Hz and 500 Hz. Lead in territory: the most deviant lead lies in the infarct territory (chance = rate among normal or healthy records). Component: share of records whose most deviant lead is dominated by that window.}\label{tab:7}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{\begin{tabular}[t]{@{}c@{}}Dataset \\ group\end{tabular}} & \textbf{n} & \textbf{\begin{tabular}[t]{@{}c@{}}Lead in territory \\ 100 Hz\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Lead in territory \\ 500 Hz\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Chance \\ 100 Hz\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Q window \\ 100 Hz\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}T window \\ 100 Hz\end{tabular}} \\
+\midrule
+PTB-XL, normal & 912 & -- & -- & -- & 15\% & 15\% \\
+PTB-XL, anterior MI & 210 & 22\% & 24\% & 29\% & 35\% & 19\% \\
+PTB-XL, inferior MI & 231 & 29\% & 32\% & 33\% & 15\% & 27\% \\
+PTB-XL, lateral MI & 20 & 55\% & 50\% & 34\% & 35\% & 10\% \\
+PTB-XL, LV hypertrophy & 214 & -- & -- & -- & 32\% & 27\% \\
+PTB-XL, ischemic ST-T changes & 128 & -- & -- & -- & 39\% & 27\% \\
+PTB, healthy & 80 & -- & -- & -- & 4\% & 18\% \\
+PTB, anterior MI & 169 & 18\% & 19\% & 25\% & 20\% & 33\% \\
+PTB, inferior MI & 165 & 27\% & 25\% & 34\% & 11\% & 47\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\begin{table*}[!htbp]
+\centering\footnotesize
+\caption{Gaussian-template pipeline at 500 Hz vs.\ 100 Hz on the same records: AUC and paired difference (500 $-$ 100 Hz, 95\% CI). This comparison was run as a separate experiment; its 100 Hz values (0.916, 0.943) differ by 0.002 from the main analysis (0.918, 0.945), so only differences within this table should be compared.}\label{tab:8}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Leads} & \textbf{Metric} & \textbf{100 Hz} & \textbf{500 Hz} & \textbf{Difference (95\% CI)} \\
+\midrule
+12 & GaussScore detection & 0.847 & 0.850 & 0.003 [0.001, 0.005] \\
+12 & GaussScore MI vs.\ normal & 0.864 & 0.868 & 0.004 [0.002, 0.006] \\
+12 & GaussScore PTB MI vs.\ healthy & 0.856 & 0.861 & 0.005 [$-$0.003, 0.014] \\
+12 & GaussBoost superclass macro-AUC & 0.916 & 0.916 & $-$0.001 [$-$0.003, 0.002] \\
+12 & GaussBoost PTB MI vs.\ healthy & 0.943 & 0.943 & $-$0.000 [$-$0.014, 0.012] \\
+3: I, II, V2 & GaussScore detection & 0.846 & 0.849 & 0.004 [0.001, 0.006] \\
+3: I, II, V2 & GaussScore MI vs.\ normal & 0.855 & 0.859 & 0.004 [0.001, 0.007] \\
+3: I, II, V2 & GaussScore PTB MI vs.\ healthy & 0.831 & 0.844 & 0.012 [$-$0.003, 0.028] \\
+3: I, II, V2 & GaussBoost superclass macro-AUC & 0.888 & 0.889 & 0.000 [$-$0.002, 0.003] \\
+3: I, II, V2 & GaussBoost PTB MI vs.\ healthy & 0.938 & 0.941 & 0.003 [$-$0.006, 0.012] \\
+1: II & GaussScore detection & 0.836 & 0.841 & 0.005 [0.002, 0.008] \\
+1: II & GaussScore MI vs.\ normal & 0.847 & 0.851 & 0.004 [0.000, 0.008] \\
+1: II & GaussScore PTB MI vs.\ healthy & 0.879 & 0.879 & 0.001 [$-$0.010, 0.012] \\
+1: II & GaussBoost superclass macro-AUC & 0.831 & 0.833 & 0.002 [$-$0.001, 0.006] \\
+1: II & GaussBoost PTB MI vs.\ healthy & 0.902 & 0.901 & $-$0.001 [$-$0.013, 0.011] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table*}[!htbp]
+\centering\footnotesize
+\caption{Chapman-Shaoxing-Ningbo (45{,}150 records): macro-AUC over the 20 harmonized conditions of Table~S1 (95\% CI, record-level bootstrap, 200 replicates), paired loss vs.\ 12 leads, and detection AUC (normal: sinus rhythm as the only statement, 5{,}908 records). GaussBoost and GaussScore values were computed with an earlier version of the condition mapping and are not directly comparable with the network columns.}\label{tab:9}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Leads} & \textbf{ResNet} & \textbf{\begin{tabular}[t]{@{}c@{}}ResNet \\ loss\end{tabular}} & \textbf{InceptionTime} & \textbf{GaussBoost} & \textbf{\begin{tabular}[t]{@{}c@{}}Detection \\ ResNet\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Detection \\ GaussBoost\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Detection \\ GaussScore\end{tabular}} \\
+\midrule
+12 & \begin{tabular}[t]{@{}c@{}}0.893 \\ \scriptsize(0.891--0.895)\end{tabular} & -- & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.880--0.885)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.914 \\ \scriptsize(0.911--0.917)\end{tabular} & 0.802 & 0.795 & 0.749 \\
+6 limb & \begin{tabular}[t]{@{}c@{}}0.895 \\ \scriptsize(0.893--0.898)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.002 \\ \scriptsize($-$0.004--0.000)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.882--0.887)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.904 \\ \scriptsize(0.901--0.908)\end{tabular} & 0.770 & 0.771 & 0.757 \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.874 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.018--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.863)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.892 \\ \scriptsize(0.888--0.896)\end{tabular} & 0.787 & 0.784 & 0.683 \\
+4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.897 \\ \scriptsize(0.894--0.899)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.003 \\ \scriptsize($-$0.005--$-$0.002)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.887 \\ \scriptsize(0.884--0.889)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.907 \\ \scriptsize(0.905--0.911)\end{tabular} & 0.776 & 0.773 & 0.722 \\
+3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.895 \\ \scriptsize(0.893--0.897)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.002 \\ \scriptsize($-$0.003--0.000)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.882--0.887)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.902 \\ \scriptsize(0.899--0.905)\end{tabular} & 0.770 & 0.769 & 0.742 \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.896 \\ \scriptsize(0.894--0.898)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.003 \\ \scriptsize($-$0.005--$-$0.001)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.887 \\ \scriptsize(0.885--0.889)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.897--0.904)\end{tabular} & 0.771 & 0.768 & 0.760 \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.017--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.863 \\ \scriptsize(0.861--0.866)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.869--0.877)\end{tabular} & 0.758 & 0.756 & 0.689 \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.879--0.884)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.009--0.014)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.870--0.875)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.870 \\ \scriptsize(0.866--0.874)\end{tabular} & 0.758 & 0.755 & 0.745 \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.871 \\ \scriptsize(0.869--0.874)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.022 \\ \scriptsize(0.019--0.025)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.863)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.859 \\ \scriptsize(0.855--0.864)\end{tabular} & 0.739 & 0.751 & 0.719 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\clearpage
+\footnotesize
+\begin{longtable}{@{}p{0.06\textwidth}p{0.74\textwidth}p{0.14\textwidth}@{}}
+\caption{The training-free reader's rules, as implemented and as prepared for clinical review. Each criterion is a fuzzy set whose degree ramps linearly across a narrow band around the guideline value (Section V-A of the main text). Rules 1.1--1.2 check technical quality; O1--O4 give the overall class.}\label{tab:s7}\\
+\toprule
+\textbf{Rule} & \textbf{Condition and statement} & \textbf{Severity} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Rule} & \textbf{Condition and statement} & \textbf{Severity} \\
+\midrule
+\endhead
+1.1 & IF the signal quality is poor, the leads are off, or there is no signal, OR fewer than 4 QRS complexes are found THEN the ECG is not interpreted (''repeat the recording'') & Uninterpretable \\
+1.2 & IF the recording is shorter than 6 s THEN rhythm statements are limited & Borderline note \\
+R1 & IF P present AND R-R regular AND rate normal THEN Normal sinus rhythm & Normal \\
+R2 & IF P present AND R-R regular AND rate $<$ 60 THEN Sinus bradycardia (Abnormal instead of Minor when the rate is markedly low, about $<$ 42 bpm) & Minor \\
+R3 & IF P present AND R-R regular AND rate $>$ 100 THEN Sinus tachycardia & Minor \\
+R4 & IF P present AND R-R irregular (normal beats only) AND NOT rate $>$ 100 THEN Sinus arrhythmia & Minor \\
+R5 & IF P absent AND R-R irregularly irregular (all beats) THEN Atrial fibrillation (Critical, ''with rapid ventricular response'', when the rate is $>$ 100; ''slow ventricular response'' when $<$ 60) & Abnormal \\
+R6 & IF P absent AND R-R regular AND QRS narrow AND rate 40--100 THEN Junctional rhythm & Abnormal \\
+R7 & IF P absent AND R-R regular AND QRS narrow AND rate $>$ 150 THEN Narrow-complex tachycardia (SVT / atrial flutter) & Critical \\
+R8 & IF QRS wide AND R-R regular AND rate $>$ 120 THEN Wide-complex tachycardia, possible VT (''treat as VT until proven otherwise'') & Critical \\
+R9 & IF the longest R-R $>$ 2 s THEN Pause $>$ 2 s (sinus pause / AV block, check P waves) & Abnormal \\
+R10 & IF the longest R-R $>$ 3 s THEN Pause $>$ 3 s & Critical \\
+C1 & IF P present AND PR $>$ 200 ms THEN First-degree AV block & Abnormal \\
+C2 & IF P present AND PR $<$ 120 ms AND QRS $\geq$ 110 ms THEN Short PR with broad QRS, consider pre-excitation (WPW) & Abnormal \\
+C3 & IF P present AND PR $<$ 120 ms AND QRS narrow THEN Short PR interval & Minor \\
+C4 & IF QRS wide AND (V1 terminal deflection positive, about $>$ 0.02--0.08 mV, OR rSR$'$ in V1) THEN Right bundle branch block & Abnormal \\
+C5 & IF QRS 100--120 ms AND rSR$'$ in V1 THEN Incomplete right bundle branch block & Minor \\
+C6 & IF QRS wide AND V1 terminal QRS negative (below $-$0.02 to $-$0.08 mV) AND lateral leads upright (net QRS in I and V6 $>$ 0.05--0.2 mV) THEN Left bundle branch block (advice: new LBBB with symptoms, treat as possible ACS) & Abnormal \\
+C7 & IF QRS wide AND NOT RBBB AND NOT LBBB THEN Non-specific intraventricular conduction delay & Abnormal \\
+C8 & IF there is no V1 (1-lead and limb-lead recordings) AND QRS wide THEN Wide QRS (bundle-branch type needs V1/V6) & Abnormal \\
+Q1 & IF QTc prolonged (men $>$ 450, women $>$ 460 ms) THEN Prolonged QT interval (advice: review QT drugs, K$^+$, Mg$^2$$^+$) & Abnormal \\
+Q2 & IF QTc $>$ 500 ms THEN Markedly prolonged QTc, torsades risk & Critical \\
+Q3 & IF QTc $<$ 340 ms THEN Short QT interval & Abnormal \\
+A1 & IF axis $-$30$^\circ$ to $-$90$^\circ$ THEN Left axis deviation (advice: consider LAFB if the QRS is narrow) & Minor \\
+A2 & IF axis +90$^\circ$ to +180$^\circ$ THEN Right axis deviation & Abnormal \\
+A3 & IF axis $-$90$^\circ$ to $\pm$180$^\circ$ THEN Extreme axis deviation & Abnormal \\
+H1 & IF Sokolow-Lyon (S V1 + max R V5/V6) $\geq$ 3.5 mV (ramp 3.0--3.5) OR Cornell (R aVL + S V3) above 2.8 mV in men / 2.0 mV in women (ramp of 0.4 mV) THEN Left ventricular hypertrophy (voltage criteria) (note added under 35 years: voltage criteria over-call LVH) & Abnormal \\
+H2 & IF R V1 $\geq$ 0.7 mV AND R/S in V1 $>$ 1 AND right axis deviation THEN Right ventricular hypertrophy & Abnormal \\
+H3 & IF the QRS in every limb lead (peak to peak) is $<$ 0.5 mV (needs at least 3 limb leads) THEN Low QRS voltage in limb leads & Minor \\
+S1 & IF J-point ST elevation in $\geq$ 2 contiguous leads of a territory (V2--V3: 0.15 mV in women, 0.20 mV in men $\geq$ 40, 0.25 mV in men $<$ 40; other leads 0.10 mV; aVR excluded) AND (ST out of proportion to the T wave, ST/T $>$ 0.25, OR reciprocal ST depression: inferior $\leftrightarrow$ I/aVL, other territories $\leftrightarrow$ II/III/aVF) AND QRS not wide THEN ST elevation in that territory, possible acute injury (STEMI pattern) (advice: correlate with symptoms; activate the STEMI pathway if appropriate) & Critical \\
+S2 & IF ST depression $\geq$ 0.1 mV at J + 60 ms in $\geq$ 2 contiguous leads (aVR excluded) AND QRS not wide THEN ST depression, possible ischemia & Abnormal \\
+S3 & IF T-wave inversion (deeper than 0.05--0.15 mV) in $\geq$ 2 contiguous leads (aVR, V1 and III excluded) AND QRS not wide THEN T-wave inversion in that territory & Abnormal \\
+S4 & IF any ST-T change AND QRS wide THEN Secondary ST-T changes (due to wide QRS) & Minor \\
+S5 & Single-lead ECG: IF ST elevation (with the proportion check) or depression in the one lead THEN ST deviation that cannot be localized; record a 12-lead ECG & Minor \\
+E1 & IF PVC present AND PVC burden $<$ 10 \% THEN Premature ventricular complexes (isolated) & Minor \\
+E2 & IF PVC burden $\geq$ 10 \% (ramp 5--10 \%) THEN Frequent PVCs & Abnormal \\
+E3 & IF normal--PVC alternating THEN Ventricular bigeminy & Abnormal \\
+E4 & IF normal--normal--PVC pattern THEN Ventricular trigeminy & Abnormal \\
+E5 & IF 2 consecutive PVCs THEN PVC couplet & Abnormal \\
+E6 & IF $\geq$ 3 consecutive PVCs THEN Non-sustained ventricular tachycardia & Critical \\
+E7 & IF PAC present AND P waves present THEN Premature atrial complexes & Minor \\
+O1 & IF any Critical finding $\geq$ 0.6 THEN Critical ECG & Critical \\
+O2 & ELSE IF any Abnormal finding $\geq$ 0.6 OR any Critical finding $\geq$ 0.45 THEN Abnormal ECG & Abnormal \\
+O3 & ELSE IF any Minor finding $\geq$ 0.5 OR any Abnormal finding $\geq$ 0.45 OR any Critical finding $\geq$ 0.3 OR Normal sinus rhythm $<$ 0.5 THEN Borderline ECG & Minor (Borderline) \\
+O4 & ELSE Normal ECG & Normal \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+% ---- Round 5: material moved out of the 9-page main text ----
+\clearpage
+\begin{table*}[!tbp]
+\centering\footnotesize
+\caption{Superclass macro-AUC and paired loss compared with the same model on 12 leads, PTB-XL test fold (full version of main-text Table~II, with AUC confidence intervals). $^\dag$Non-inferior.}\label{tab:s8}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Leads} & \textbf{ResNet} & \textbf{\begin{tabular}[t]{@{}c@{}}ResNet \\ loss\end{tabular}} & \textbf{InceptionTime} & \textbf{\begin{tabular}[t]{@{}c@{}}InceptionTime \\ loss\end{tabular}} & \textbf{GaussBoost} & \textbf{\begin{tabular}[t]{@{}c@{}}GaussBoost \\ loss\end{tabular}} & \textbf{GaussLinear} \\
+\midrule
+12 & \begin{tabular}[t]{@{}c@{}}0.934 \\ \scriptsize(0.928--0.941)\end{tabular} & -- & \begin{tabular}[t]{@{}c@{}}0.934 \\ \scriptsize(0.927--0.940)\end{tabular} & -- & \begin{tabular}[t]{@{}c@{}}0.918 \\ \scriptsize(0.910--0.925)\end{tabular} & -- & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.864--0.885)\end{tabular} \\
+6 limb & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.893--0.909)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.893--0.909)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.032 \\ \scriptsize(0.027--0.038)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.875--0.894)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.850 \\ \scriptsize(0.839--0.860)\end{tabular} \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.911 \\ \scriptsize(0.903--0.918)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.024 \\ \scriptsize(0.019--0.029)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.911 \\ \scriptsize(0.903--0.919)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.022 \\ \scriptsize(0.018--0.027)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.891 \\ \scriptsize(0.881--0.900)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.027 \\ \scriptsize(0.022--0.032)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.853 \\ \scriptsize(0.842--0.863)\end{tabular} \\
+4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.921 \textsuperscript{\dag} \\ \scriptsize(0.914--0.928)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.013 \\ \scriptsize(0.010--0.017)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.920 \textsuperscript{\dag} \\ \scriptsize(0.912--0.927)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.014 \\ \scriptsize(0.010--0.018)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.892 \\ \scriptsize(0.883--0.901)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.025 \\ \scriptsize(0.021--0.030)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.847 \\ \scriptsize(0.836--0.857)\end{tabular} \\
+3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.920 \textsuperscript{\dag} \\ \scriptsize(0.913--0.927)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.014 \\ \scriptsize(0.011--0.018)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.919 \textsuperscript{\dag} \\ \scriptsize(0.911--0.926)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.015 \\ \scriptsize(0.011--0.019)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.890 \\ \scriptsize(0.881--0.898)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.028 \\ \scriptsize(0.023--0.033)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.844 \\ \scriptsize(0.833--0.854)\end{tabular} \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.893--0.909)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.028--0.039)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.893--0.909)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.033 \\ \scriptsize(0.027--0.038)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.865--0.884)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.043 \\ \scriptsize(0.037--0.049)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.837 \\ \scriptsize(0.827--0.848)\end{tabular} \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.876 \\ \scriptsize(0.867--0.885)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.058 \\ \scriptsize(0.051--0.066)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.866--0.885)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.058 \\ \scriptsize(0.051--0.066)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.843 \\ \scriptsize(0.832--0.854)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.075 \\ \scriptsize(0.067--0.084)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.809 \\ \scriptsize(0.796--0.820)\end{tabular} \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.864 \\ \scriptsize(0.853--0.873)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.071 \\ \scriptsize(0.063--0.079)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.863 \\ \scriptsize(0.853--0.873)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.070 \\ \scriptsize(0.063--0.079)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.833 \\ \scriptsize(0.821--0.845)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.084 \\ \scriptsize(0.075--0.094)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.793 \\ \scriptsize(0.781--0.805)\end{tabular} \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.841 \\ \scriptsize(0.830--0.852)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.093 \\ \scriptsize(0.083--0.103)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.841 \\ \scriptsize(0.829--0.852)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.093 \\ \scriptsize(0.084--0.103)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.819 \\ \scriptsize(0.808--0.831)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.098 \\ \scriptsize(0.089--0.108)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.794 \\ \scriptsize(0.782--0.806)\end{tabular} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[!tbp]
+\centering\footnotesize
+\caption{Detection AUC (95\% CI), abnormal vs.\ normal-only records, PTB-XL test fold. Supervised models score $1 - p(\mathrm{NORM})$; GaussScore uses the mean combined deviation.}\label{tab:s9}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Leads} & \textbf{ResNet} & \textbf{InceptionTime} & \textbf{GaussBoost} & \textbf{GaussLinear} & \textbf{GaussScore (no abnormal labels)} \\
+\midrule
+12 & \begin{tabular}[t]{@{}c@{}}0.945 \\ \scriptsize(0.937--0.953)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.946 \\ \scriptsize(0.937--0.954)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.939 \\ \scriptsize(0.930--0.949)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.921 \\ \scriptsize(0.910--0.934)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.847 \\ \scriptsize(0.830--0.863)\end{tabular} \\
+6 limb & \begin{tabular}[t]{@{}c@{}}0.926 \\ \scriptsize(0.915--0.936)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.924 \\ \scriptsize(0.914--0.935)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.925 \\ \scriptsize(0.914--0.936)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.913 \\ \scriptsize(0.900--0.925)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.830 \\ \scriptsize(0.811--0.848)\end{tabular} \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.926 \\ \scriptsize(0.915--0.936)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.926 \\ \scriptsize(0.915--0.936)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.923 \\ \scriptsize(0.911--0.934)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.906 \\ \scriptsize(0.894--0.919)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.814 \\ \scriptsize(0.794--0.832)\end{tabular} \\
+4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.937 \\ \scriptsize(0.927--0.945)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.938 \\ \scriptsize(0.928--0.946)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.928 \\ \scriptsize(0.917--0.939)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.911 \\ \scriptsize(0.899--0.924)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.819 \\ \scriptsize(0.799--0.836)\end{tabular} \\
+3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.936 \\ \scriptsize(0.925--0.944)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.937 \\ \scriptsize(0.927--0.946)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.927 \\ \scriptsize(0.917--0.939)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.912 \\ \scriptsize(0.900--0.925)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.846 \\ \scriptsize(0.827--0.862)\end{tabular} \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.926 \\ \scriptsize(0.916--0.936)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.925 \\ \scriptsize(0.915--0.935)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.922 \\ \scriptsize(0.911--0.933)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.910 \\ \scriptsize(0.898--0.923)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.851 \\ \scriptsize(0.833--0.867)\end{tabular} \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.903 \\ \scriptsize(0.890--0.915)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.902 \\ \scriptsize(0.889--0.915)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.893 \\ \scriptsize(0.879--0.908)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.879 \\ \scriptsize(0.865--0.895)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.769 \\ \scriptsize(0.747--0.789)\end{tabular} \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.900 \\ \scriptsize(0.887--0.912)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.900 \\ \scriptsize(0.887--0.912)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.891 \\ \scriptsize(0.877--0.905)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.879 \\ \scriptsize(0.863--0.894)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.836 \\ \scriptsize(0.818--0.853)\end{tabular} \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.881 \\ \scriptsize(0.867--0.895)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.867--0.896)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.870--0.899)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.861--0.891)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.775 \\ \scriptsize(0.754--0.796)\end{tabular} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[!tbp]
+\centering\footnotesize
+\caption{PTB Diagnostic database (95\% CI, patient-level bootstrap): MI (368 records, 148 patients) vs.\ healthy controls (80 records, 52 patients); the last two columns show anterior (169 records) vs.\ inferior (165 records) MI. Network cells: uncorrected / corrected (each record's per-lead mean removed), with the 95\% CI of the corrected value; ant.\ vs.\ inf.\ for ResNet is corrected and scored by $p(\mathrm{AMI}) - p(\mathrm{IMI})$. Because of the offset in leads II, III, and aVF, only the corrected network values should be used to compare models.}\label{tab:s10}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}
+{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Leads} & \textbf{ResNet} & \textbf{InceptionTime} & \textbf{GaussBoost} & \textbf{GaussLinear} & \textbf{GaussScore} & \textbf{\begin{tabular}[t]{@{}c@{}}Ant. vs.\ inf. \\ ResNet\end{tabular}} & \textbf{\begin{tabular}[t]{@{}c@{}}Ant. vs.\ inf. \\ GaussBoost\end{tabular}} \\
+\midrule
+12 & \begin{tabular}[t]{@{}c@{}}0.825 / 0.930 \\ \scriptsize(0.892--0.963)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.786 / 0.934 \\ \scriptsize(0.897--0.965)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.945 \\ \scriptsize(0.917--0.971)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.915 \\ \scriptsize(0.874--0.952)\end{tabular} & 0.856 & \begin{tabular}[t]{@{}c@{}}0.978 \\ \scriptsize(0.956--0.992)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.961 \\ \scriptsize(0.933--0.984)\end{tabular} \\
+6 limb & \begin{tabular}[t]{@{}c@{}}0.790 / 0.929 \\ \scriptsize(0.886--0.965)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.723 / 0.929 \\ \scriptsize(0.880--0.968)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.947 \\ \scriptsize(0.913--0.974)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.905 \\ \scriptsize(0.858--0.947)\end{tabular} & 0.848 & \begin{tabular}[t]{@{}c@{}}0.910 \\ \scriptsize(0.865--0.950)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.865 \\ \scriptsize(0.804--0.914)\end{tabular} \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.925 / 0.925 \\ \scriptsize(0.889--0.956)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.867 / 0.930 \\ \scriptsize(0.896--0.959)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.934 \\ \scriptsize(0.905--0.958)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.912 \\ \scriptsize(0.876--0.946)\end{tabular} & 0.838 & \begin{tabular}[t]{@{}c@{}}0.964 \\ \scriptsize(0.928--0.988)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.949 \\ \scriptsize(0.904--0.982)\end{tabular} \\
+4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.842 / 0.938 \\ \scriptsize(0.901--0.968)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.759 / 0.939 \\ \scriptsize(0.905--0.967)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.941 \\ \scriptsize(0.908--0.971)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.916 \\ \scriptsize(0.862--0.958)\end{tabular} & 0.799 & \begin{tabular}[t]{@{}c@{}}0.970 \\ \scriptsize(0.945--0.988)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.941 \\ \scriptsize(0.907--0.968)\end{tabular} \\
+3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.842 / 0.938 \\ \scriptsize(0.902--0.968)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.780 / 0.939 \\ \scriptsize(0.906--0.968)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.940 \\ \scriptsize(0.905--0.970)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.919 \\ \scriptsize(0.872--0.959)\end{tabular} & 0.831 & \begin{tabular}[t]{@{}c@{}}0.965 \\ \scriptsize(0.936--0.986)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.951 \\ \scriptsize(0.921--0.976)\end{tabular} \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.791 / 0.932 \\ \scriptsize(0.888--0.969)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.751 / 0.935 \\ \scriptsize(0.894--0.970)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.941 \\ \scriptsize(0.903--0.972)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.908 \\ \scriptsize(0.857--0.950)\end{tabular} & 0.854 & \begin{tabular}[t]{@{}c@{}}0.914 \\ \scriptsize(0.870--0.952)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.860 \\ \scriptsize(0.801--0.910)\end{tabular} \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.828 / 0.909 \\ \scriptsize(0.865--0.950)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.785 / 0.905 \\ \scriptsize(0.860--0.948)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.906 \\ \scriptsize(0.867--0.940)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.852 \\ \scriptsize(0.795--0.904)\end{tabular} & 0.683 & \begin{tabular}[t]{@{}c@{}}0.934 \\ \scriptsize(0.888--0.969)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.910 \\ \scriptsize(0.862--0.953)\end{tabular} \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.873 / 0.900 \\ \scriptsize(0.851--0.943)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.812 / 0.901 \\ \scriptsize(0.855--0.942)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.855--0.943)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.886 \\ \scriptsize(0.836--0.931)\end{tabular} & 0.879 & \begin{tabular}[t]{@{}c@{}}0.856 \\ \scriptsize(0.792--0.915)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.739 \\ \scriptsize(0.662--0.813)\end{tabular} \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.806 / 0.861 \\ \scriptsize(0.811--0.906)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.783 / 0.860 \\ \scriptsize(0.810--0.906)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.810--0.907)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.832 \\ \scriptsize(0.772--0.886)\end{tabular} & 0.683 & \begin{tabular}[t]{@{}c@{}}0.767 \\ \scriptsize(0.688--0.838)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.723 \\ \scriptsize(0.634--0.796)\end{tabular} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Training-free reader, one-vs-rest AUC per PTB-XL statement (test fold), scored by the degree of the matching finding. 0.50: the reader never reports the finding on that lead set. $^\ast$12-lead LBBBs were mostly labeled RBBB (main text, Section V-B).}\label{tab:s11}
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+\textbf{Statement} & \textbf{n} & \textbf{12} & \textbf{I, II, V2} & \textbf{I, II} & \textbf{II} & \textbf{I} \\
+\midrule
+Atrial fibrillation & 144 & 0.90 & 0.93 & 0.94 & 0.95 & 0.94 \\
+Sinus tachycardia & 82 & 0.92 & 0.86 & 0.84 & 0.89 & 0.77 \\
+Sinus bradycardia & 63 & 0.91 & 0.90 & 0.87 & 0.90 & 0.80 \\
+PVCs & 113 & 0.83 & 0.83 & 0.83 & 0.83 & 0.81 \\
+1st-degree AV block & 79 & 0.86 & 0.83 & 0.81 & 0.80 & 0.62 \\
+Complete RBBB & 54 & 0.87 & 0.84 & 0.75 & 0.60 & 0.67 \\
+Complete LBBB$^\ast$ & 54 & 0.49 & 0.94 & 0.95 & 0.89 & 0.89 \\
+LAFB (via axis) & 162 & 0.84 & 0.84 & 0.84 & 0.50 & 0.50 \\
+LV hypertrophy & 214 & 0.84 & 0.50 & 0.50 & 0.50 & 0.50 \\
+Ischemic ST-T & 248 & 0.80 & 0.71 & 0.72 & 0.50 & 0.50 \\
+Inferior MI & 267 & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 \\
+Superclass CD & 496 & 0.79 & 0.78 & 0.76 & 0.63 & 0.62 \\
+Superclass MI & 550 & 0.60 & 0.58 & 0.59 & 0.50 & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Agreement between the reader and the LUDB cardiologists' wave marks (100 even records): Pearson correlation $r$ (95\% CI) and mean difference $\pm$ SD (reader $-$ cardiologists, ms; bpm for heart rate).}\label{tab:s12}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Leads} & \textbf{Heart rate} & \textbf{PR} & \textbf{QRS} & \textbf{QT} \\
+\midrule
+12 & \begin{tabular}[t]{@{}c@{}}0.98 \scriptsize(0.97--0.99)\\ \scriptsize $-0.3 \pm 2.6$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.87 \scriptsize(0.81--0.91)\\ \scriptsize $+6 \pm 16$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.74 \scriptsize(0.64--0.82)\\ \scriptsize $-18 \pm 18$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.62 \scriptsize(0.48--0.73)\\ \scriptsize $-27 \pm 46$\end{tabular} \\
+I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.98 \scriptsize(0.97--0.99)\\ \scriptsize $-0.3 \pm 2.6$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.64 \scriptsize(0.50--0.75)\\ \scriptsize $+4 \pm 26$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.71 \scriptsize(0.59--0.79)\\ \scriptsize $-20 \pm 19$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.67 \scriptsize(0.54--0.76)\\ \scriptsize $-32 \pm 37$\end{tabular} \\
+I, II & \begin{tabular}[t]{@{}c@{}}0.98 \scriptsize(0.97--0.99)\\ \scriptsize $-0.3 \pm 2.6$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.73 \scriptsize(0.62--0.82)\\ \scriptsize $+6 \pm 23$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.71 \scriptsize(0.60--0.80)\\ \scriptsize $-27 \pm 21$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.74 \scriptsize(0.63--0.82)\\ \scriptsize $-34 \pm 32$\end{tabular} \\
+II & \begin{tabular}[t]{@{}c@{}}0.98 \scriptsize(0.97--0.99)\\ \scriptsize $-0.3 \pm 2.6$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.59 \scriptsize(0.43--0.71)\\ \scriptsize $+3 \pm 30$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.55 \scriptsize(0.40--0.68)\\ \scriptsize $-40 \pm 20$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.43 \scriptsize(0.24--0.59)\\ \scriptsize $-21 \pm 64$\end{tabular} \\
+I & \begin{tabular}[t]{@{}c@{}}0.99 \scriptsize(0.98--0.99)\\ \scriptsize $-0.1 \pm 2.0$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.58 \scriptsize(0.42--0.71)\\ \scriptsize $-11 \pm 27$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.59 \scriptsize(0.45--0.71)\\ \scriptsize $-39 \pm 24$\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.80 \scriptsize(0.70--0.87)\\ \scriptsize $-36 \pm 32$\end{tabular} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig3_lead_ablation}
+\caption{Lead-information ablation. Filled: retrained for each lead set. Open: one model per seed, trained once with lead dropout.}\label{fig:s1}
+\end{figure}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_ptbxl_playback.png}
+\caption{Real screenshots of PTB-XL test records loaded into the app as database files (named on screen), read by the training-free reader. (a) AF on one lead: found. (b) Complete RBBB on one lead: missed, QRS 98 ms in lead II. (c) The same record on twelve leads: RBBB found; the Logic tab shows each finding with its fuzzy degree. (d) LAFB on twelve leads: missed, axis $-28^\circ$, just short of the $-30^\circ$ cut-off. Records were chosen without looking at the reader's output.}\label{fig:s2}
+\end{figure*}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig5_single_lead_ranking}
+\caption{Single-lead ranking: GaussBoost trained on one lead at a time (superclass macro-AUC, 95\% patient-level CI, PTB-XL test fold, three seeds averaged). Dashed line: same model on 12 leads. Neighboring leads often overlap.}\label{fig:s3}
+\end{figure}
+
+
+\clearpage
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Training-free reader, abnormal vs.\ normal, PTB-XL test fold at 500 Hz (95\% CI, patient-level bootstrap; loss paired against 12 leads). Screen: Borderline or worse is positive; strict: Abnormal or worse.}\label{tab:s13}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Leads} & \textbf{AUC} & \textbf{Loss vs.\ 12} & \textbf{Screen} & \textbf{Strict} \\
+ & & & \scriptsize sens / spec & \scriptsize sens / spec \\
+\midrule
+12 & 0.768 \scriptsize(0.747--0.787) & -- & 0.86 / 0.43 & 0.74 / 0.71 \\
+I, II, V2, V5 & 0.742 \scriptsize(0.721--0.763) & 0.025 \scriptsize(0.011--0.038) & 0.77 / 0.55 & 0.60 / 0.82 \\
+I, II, V2, V6 & 0.746 \scriptsize(0.725--0.767) & 0.022 \scriptsize(0.007--0.036) & 0.78 / 0.54 & 0.61 / 0.81 \\
+I, II, V1 (patch) & 0.741 \scriptsize(0.719--0.764) & 0.026 \scriptsize(0.011--0.042) & 0.79 / 0.52 & 0.62 / 0.80 \\
+I, II, V2 & 0.741 \scriptsize(0.720--0.762) & 0.026 \scriptsize(0.010--0.041) & 0.77 / 0.53 & 0.61 / 0.81 \\
+6 chest & 0.738 \scriptsize(0.715--0.759) & 0.030 \scriptsize(0.012--0.048) & 0.83 / 0.38 & 0.65 / 0.78 \\
+I, II (6 limb) & 0.744 \scriptsize(0.723--0.765) & 0.023 \scriptsize(0.007--0.039) & 0.78 / 0.54 & 0.62 / 0.81 \\
+I, V2 & 0.662 \scriptsize(0.637--0.685) & 0.106 \scriptsize(0.083--0.129) & 0.69 / 0.48 & 0.45 / 0.84 \\
+II & 0.673 \scriptsize(0.651--0.696) & 0.094 \scriptsize(0.074--0.114) & 0.72 / 0.49 & 0.54 / 0.79 \\
+I & 0.673 \scriptsize(0.650--0.698) & 0.094 \scriptsize(0.070--0.118) & 0.73 / 0.47 & 0.49 / 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Effect of the 7-of-8 sampling scheme alone: the reader on the PTB-XL test fold at 250 samples/s, with all samples and with every eighth sample replaced by the mean of its neighbors. Paired difference with 95\% CI (patient-level bootstrap, 1{,}000 replicates).}\label{tab:s14}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Leads} & \textbf{All samples} & \textbf{7 of 8} & \textbf{Difference} \\
+\midrule
+12 & 0.770 & 0.766 & $-$0.004 ($-$0.010 to 0.002) \\
+I, II, V1 & 0.740 & 0.740 & 0.000 ($-$0.006 to 0.007) \\
+I, II, V2 & 0.748 & 0.746 & $-$0.002 ($-$0.009 to 0.005) \\
+II & 0.681 & 0.684 & 0.003 ($-$0.005 to 0.011) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig8_reader_leadsets.pdf}
+\caption{Training-free reader on the PTB-XL test fold. (a) Abnormal vs.\ normal AUC by lead set; dashed: 12 leads. (b) With the noise measured on our patch added, and with 13\% of samples removed in 8-sample blocks as on the twelve-lead link.}\label{fig:s4}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig2_auc_loss_by_lead_set}
+\caption{Superclass macro-AUC lost by each reduced lead set compared with the same model on 12 leads (95\% CI; GaussLinear: point estimates only).}\label{fig:s5}
+\end{figure}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_patch_simulator.png}
+\caption{Phone screenshots: one ECG simulator (normal sinus rhythm, 70 bpm) recorded through our patch. (a) Worklist: one- and three-lead studies read Normal, both twelve-lead studies read Abnormal. (b) One lead, (c) three leads: Normal ECG, every beat 856 ms apart. (d) Twelve leads over the same Bluetooth link: lost packets shorten R--R intervals and widen the QRS, and the reader reports left bundle branch block. The patient field is covered.}\label{fig:s6}
+\end{figure*}
+
+\section*{Detection score of the rule-based reader}
+For detection, each record is scored by
+\[
+s = \max\bigl(\mu_\mathrm{crit},\ \mu_\mathrm{abn},\ \tfrac{1}{2}\max(\mu_\mathrm{minor},\ 1-\mu_\mathrm{NSR})\bigr),
+\]
+where $\mu$ is the strongest finding of each severity and $\mu_\mathrm{NSR}$ the degree of normal sinus rhythm; a record the reader refuses to interpret scores 1.
+
+\section*{Additional results}
+These results were shortened in or removed from the main text to meet the page limit.
+
+\textbf{GaussBoost rhythm.} Its rhythm macro-AUC did not change significantly from 12 to three leads (paired difference 0.006, 95\% CI $-$0.006 to 0.017).
+
+\textbf{Significance counts.} Before false-discovery-rate correction, three leads gave 11--18 significant losses across the 44 labels and one lead gave 22--25.
+
+\textbf{Attribution.} Q plus T windows cover 66\% of ischemic ST-T records. On PTB Diagnostic, the most deviant lead lay in the infarct territory for 18\% of anterior MIs (chance 25\%) and 27\% of inferior MIs (chance 34\%). Inferior MI separates best in II (0.83), V6 (0.81), and aVR (0.80). In GaussBoost, 47\% of the lateral-MI gain comes from I, aVL, V5, and V6, and 59\% of the atrial-fibrillation gain from RR features.
+
+\textbf{Combining leads in GaussScore.} Besides the mean, we defined the maximum, the count of leads with $z > 3$, and a territory-weighted mean (weight 1 for territory leads, 0.25 otherwise).
+
+\textbf{Simulator amplitude.} Both twelve-lead recordings also met the LVH voltage criterion, because the simulator was set to a large amplitude (lead II 4.4 mV peak to peak at the verified gain), which shows that a wearable should be checked against a known 1 mV input before it reports voltage findings.
+
+\textbf{Chapman.} Complete LBBB uses the specific code 733534002, not the broader LBBB code 164909002, which Chapman also assigns to fascicular blocks. Network scores for AF or flutter are the larger of the two PTB-XL probabilities.
+
+\end{document}

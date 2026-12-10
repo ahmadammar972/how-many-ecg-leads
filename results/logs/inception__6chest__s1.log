@@ -1,0 +1,21 @@
+inception 6chest s1 ep1/20 loss 0.4257 val 0.8446 4s
+inception 6chest s1 ep2/20 loss 0.1788 val 0.8663 8s
+inception 6chest s1 ep3/20 loss 0.1535 val 0.8831 12s
+inception 6chest s1 ep4/20 loss 0.1445 val 0.8869 16s
+inception 6chest s1 ep5/20 loss 0.1379 val 0.8924 20s
+inception 6chest s1 ep6/20 loss 0.1336 val 0.8896 24s
+inception 6chest s1 ep7/20 loss 0.1289 val 0.8988 28s
+inception 6chest s1 ep8/20 loss 0.1266 val 0.9047 32s
+inception 6chest s1 ep9/20 loss 0.1231 val 0.9025 36s
+inception 6chest s1 ep10/20 loss 0.1208 val 0.9084 40s
+inception 6chest s1 ep11/20 loss 0.1188 val 0.9060 44s
+inception 6chest s1 ep12/20 loss 0.1163 val 0.9131 47s
+inception 6chest s1 ep13/20 loss 0.1137 val 0.9122 51s
+inception 6chest s1 ep14/20 loss 0.1119 val 0.9128 55s
+inception 6chest s1 ep15/20 loss 0.1094 val 0.9133 59s
+inception 6chest s1 ep16/20 loss 0.1072 val 0.9157 63s
+inception 6chest s1 ep17/20 loss 0.1049 val 0.9169 67s
+inception 6chest s1 ep18/20 loss 0.1035 val 0.9170 71s
+inception 6chest s1 ep19/20 loss 0.1020 val 0.9173 75s
+inception 6chest s1 ep20/20 loss 0.1010 val 0.9174 79s
+DONE runs_final/inception__6chest__s1.npz device cuda best epoch 20 val 0.9174 params 477868

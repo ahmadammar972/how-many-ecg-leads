@@ -1,0 +1,21 @@
+resnet 6limb s0 ep1/20 loss 0.2106 val 0.8658 2s
+resnet 6limb s0 ep2/20 loss 0.1482 val 0.8792 4s
+resnet 6limb s0 ep3/20 loss 0.1395 val 0.8798 6s
+resnet 6limb s0 ep4/20 loss 0.1355 val 0.8853 8s
+resnet 6limb s0 ep5/20 loss 0.1312 val 0.8871 9s
+resnet 6limb s0 ep6/20 loss 0.1291 val 0.8936 11s
+resnet 6limb s0 ep7/20 loss 0.1258 val 0.8929 13s
+resnet 6limb s0 ep8/20 loss 0.1239 val 0.8856 15s
+resnet 6limb s0 ep9/20 loss 0.1219 val 0.8938 16s
+resnet 6limb s0 ep10/20 loss 0.1196 val 0.8954 18s
+resnet 6limb s0 ep11/20 loss 0.1182 val 0.9011 20s
+resnet 6limb s0 ep12/20 loss 0.1161 val 0.8968 22s
+resnet 6limb s0 ep13/20 loss 0.1141 val 0.9039 23s
+resnet 6limb s0 ep14/20 loss 0.1122 val 0.9040 25s
+resnet 6limb s0 ep15/20 loss 0.1104 val 0.9046 27s
+resnet 6limb s0 ep16/20 loss 0.1087 val 0.9071 29s
+resnet 6limb s0 ep17/20 loss 0.1064 val 0.9067 30s
+resnet 6limb s0 ep18/20 loss 0.1045 val 0.9080 32s
+resnet 6limb s0 ep19/20 loss 0.1029 val 0.9080 34s
+resnet 6limb s0 ep20/20 loss 0.1023 val 0.9082 35s
+DONE runs_final/resnet__6limb__s0.npz device cuda best epoch 20 val 0.9082 params 1974060

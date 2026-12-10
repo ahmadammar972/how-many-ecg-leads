@@ -1,0 +1,21 @@
+inception II s1 ep1/20 loss 0.4113 val 0.8072 4s
+inception II s1 ep2/20 loss 0.1829 val 0.8346 8s
+inception II s1 ep3/20 loss 0.1604 val 0.8304 11s
+inception II s1 ep4/20 loss 0.1539 val 0.8495 15s
+inception II s1 ep5/20 loss 0.1497 val 0.8487 18s
+inception II s1 ep6/20 loss 0.1467 val 0.8481 22s
+inception II s1 ep7/20 loss 0.1438 val 0.8458 25s
+inception II s1 ep8/20 loss 0.1420 val 0.8590 29s
+inception II s1 ep9/20 loss 0.1403 val 0.8521 32s
+inception II s1 ep10/20 loss 0.1389 val 0.8584 36s
+inception II s1 ep11/20 loss 0.1376 val 0.8565 39s
+inception II s1 ep12/20 loss 0.1358 val 0.8651 43s
+inception II s1 ep13/20 loss 0.1341 val 0.8635 46s
+inception II s1 ep14/20 loss 0.1328 val 0.8637 50s
+inception II s1 ep15/20 loss 0.1312 val 0.8671 53s
+inception II s1 ep16/20 loss 0.1298 val 0.8691 57s
+inception II s1 ep17/20 loss 0.1287 val 0.8709 60s
+inception II s1 ep18/20 loss 0.1278 val 0.8705 64s
+inception II s1 ep19/20 loss 0.1267 val 0.8714 67s
+inception II s1 ep20/20 loss 0.1260 val 0.8711 71s
+DONE runs_final/inception__II__s1.npz device cuda best epoch 19 val 0.8714 params 410412
