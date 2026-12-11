@@ -1,5 +1,3 @@
-/home/iotlab/Downloads/How_Many_ECG_Leads_Are_Enough__Deep_Networks__Interpretable_Templates__and_a_Training_Free_Reader__From_Benchmark_to_Wearable_Patch-20261209T132710Z-1-001/How_Many_ECG_Leads_Are_Enough__Deep_Networks__Interpretable_Templates__and_a_Training_Free_Reader__From_Benchmark_to_Wearable_Patch/experiments/analyze_paper.py:29: RuntimeWarning: invalid value encountered in divide
-  return (gp * (below + 0.5 * gn)).sum(1) / (pos.sum(1) * neg.sum(1))
 lead sets with both seeds and both architectures: ['12', '6limb', '6chest', 'I_II_III_V2', 'I_II_V2', 'I_II', 'I_V2', 'II', 'I', 'I_II_V2_V5', 'I_II_V2_V6', 'I_II_V1']
 
 ######## resnet

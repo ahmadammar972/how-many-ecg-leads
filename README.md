@@ -14,7 +14,7 @@ The paper cites tables and figures numbered S1–S14 and S1–S6. They are in [`
 | [`reader/`](reader/) | Lead-set benchmark of the rule-based reader: per-record outputs (JSON lines), the analysis script and its output |
 | [`demo/`](demo/) | The patch and phone app: screenshots of the simulator recordings and of PTB-XL playback |
 
-Test-set predictions of all 52 network runs are attached to the [v1.0 release](../../releases/tag/v1.0) as `predictions.zip`. Each `.npz` file holds sigmoid outputs for the 44 labels on the PTB-XL test fold, PTB Diagnostic (raw and mean-removed) and Chapman.
+Test-set predictions of all 56 network runs (48 retrained, 8 ablation) and 4 masked-inference outputs are attached to the [v1.0 release](../../releases/tag/v1.0) as `predictions.zip`. Each `.npz` file holds sigmoid outputs for the 44 labels on the PTB-XL test fold, PTB Diagnostic (raw and mean-removed) and Chapman.
 
 ## Reproducing the deep-network results
 
