@@ -1,9 +1,10 @@
 """Every deep-network number in the paper, from $RUNS (default runs_final), runs_ablation and the Chapman headers.
 Statistics as in the paper: AUC per seed, averaged over the two seeds; paired cluster bootstrap that resamples patients
-(PTB-XL 1,000 replicates, PTB Diagnostic 2,000; Chapman resamples records, 200); a replicate is a vector of multiplicities,
+(PTB-XL 1,000 replicates, PTB Diagnostic 2,000; Chapman resamples records, 2,000); a replicate is a vector of multiplicities,
 so the same replicates are shared by every model and lead set. Two-sided bootstrap p per label, Benjamini-Hochberg over 44 labels.
 Writes paper_numbers.json and prints a report."""
 import glob, json, os, re
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 RUNS = os.environ.get('RUNS', 'runs_final')
 MAIN = ['12', '6limb', '6chest', 'I_II_III_V2', 'I_II_V2', 'I_II', 'I_V2', 'II', 'I']
@@ -19,14 +20,19 @@ def weights(groups, B, seed):
     W = np.ones((B + 1, len(groups)))
     for b in range(1, B + 1): W[b] = np.bincount(r.integers(0, len(u), len(u)), minlength=len(u))[inv]
     return W
-def wauc(W, yy, s):
-    """AUC on every replicate at once; ties count one half"""
-    o = np.argsort(s, kind='mergesort'); s, yy, W = s[o], yy[o], W[:, o]
+def wauc(W, yy, s, chunk=40):
+    """AUC on every replicate, `chunk` replicates at a time; ties count one half"""
+    o = np.argsort(s, kind='mergesort'); s, yy = s[o], yy[o]
     _, start = np.unique(s, return_index=True)
+    return np.concatenate([_wauc(W[i:i + chunk][:, o].astype(float), yy, start) for i in range(0, len(W), chunk)])
+def _wauc(W, yy, start):
     neg, pos = W * ~yy, W * yy
     gn = np.add.reduceat(neg, start, axis=1); gp = np.add.reduceat(pos, start, axis=1)
     below = np.cumsum(gn, axis=1) - gn
     return (gp * (below + 0.5 * gn)).sum(1) / (pos.sum(1) * neg.sum(1))
+POOL = ThreadPoolExecutor(int(os.environ.get('THREADS', os.cpu_count() // 2)))
+def waucs(jobs):
+    return np.array(list(POOL.map(lambda j: wauc(*j), jobs)))
 WX, WP = weights(pid, 1000, 1), weights(pt.patient.values, 2000, 2)
 ci = lambda v: [round(float(v[0]), 4), round(float(np.percentile(v[1:], 2.5)), 4), round(float(np.percentile(v[1:], 97.5)), 4)]
 def pval(d):
@@ -47,7 +53,7 @@ det = normal | abnormal
 
 # per-label bootstrap AUCs, averaged over seeds: A[a][s] has shape (labels, B+1)
 def per_label(preds, W=WX, yy=y):
-    return np.mean([[wauc(W, yy[:, j], p[:, j]) for j in range(yy.shape[1])] for p in preds], 0)
+    return np.mean([waucs([(W, yy[:, j], p[:, j]) for j in range(yy.shape[1])]) for p in preds], 0)
 A = {a: {s: per_label([R[a, s, k]['test'] for k in (0, 1)]) for s in SETS} for a in ARCHS}
 def detection(preds):
     return np.mean([wauc(WX[:, det], abnormal[det], 1 - p[det, L('super:NORM')]) for p in preds], 0)
@@ -107,7 +113,7 @@ if os.path.exists('data/chapman/chapman_headers.csv') and ('resnet', '12', 0) in
     dx = H.dx.fillna('').str.split(',').map(set)
     yc = np.stack([dx.map(lambda d: bool(d & set(c))).values for _, _, c in CH], 1)
     ycn = dx.map(lambda d: d == {'426783006'}).values
-    rr = np.random.default_rng(3); WC = np.vstack([np.ones(len(H))] + [np.bincount(rr.integers(0, len(H), len(H)), minlength=len(H)) for _ in range(200)])
+    rr = np.random.default_rng(3); WC = np.vstack([np.ones(len(H), np.uint8)] + [np.bincount(rr.integers(0, len(H), len(H)), minlength=len(H)).astype(np.uint8) for _ in range(2000)])
     yx = np.stack([y[:, [L(c) for c in cols]].any(1) for _, cols, _ in CH], 1)
     score = lambda p, cols: p[:, [L(c) for c in cols]].max(1)
     out['chapman_conditions'] = [{'name': n, 'ptbxl': cols, 'snomed': c, 'n_chapman': int(yc[:, i].sum()), 'n_ptbxl_test': int(yx[:, i].sum())} for i, (n, cols, c) in enumerate(CH)]
@@ -116,7 +122,7 @@ if os.path.exists('data/chapman/chapman_headers.csv') and ('resnet', '12', 0) in
         C = {}
         for s in SETS:
             P = [R[a, s, k]['chapman'] for k in (0, 1)]
-            C[s] = np.mean([[wauc(WC, yc[:, i], score(p, cols)) for i, (_, cols, _) in enumerate(CH)] for p in P], 0)
+            C[s] = np.mean([waucs([(WC, yc[:, i], score(p, cols)) for i, (_, cols, _) in enumerate(CH)]) for p in P], 0)
             e = out[a][s]; e['chapman'] = ci(C[s].mean(0)); e['chapman_label_auc'] = [round(float(v), 4) for v in C[s][:, 0]]
             e['chapman_detect'] = ci(np.mean([wauc(WC, ~ycn, 1 - p[:, L('super:NORM')]) for p in P], 0))
             e['ptbxl_20'] = round(float(np.mean([np.mean([wauc(WX[:1], yx[:, i], score(R[a, s, k]['test'], cols))[0] for i, (_, cols, _) in enumerate(CH)]) for k in (0, 1)])), 4)

@@ -1,6 +1,6 @@
 # How Many ECG Leads Are Enough? Code, results, and online material
 
-This repository accompanies the paper *How Many ECG Leads Are Enough? Deep Networks, Interpretable Templates, and a Training-Free Reader, From Benchmark to Wearable Patch* by A. Mousa and K. Elgazzar (Ontario Tech University). The paper is submitted to the IEEE Journal of Biomedical and Health Informatics.
+This repository accompanies the paper *How Many ECG Leads Are Enough? Deep Networks, Interpretable Templates, and a Rule-Based Reader, From Benchmark to Wearable Patch* by A. Mousa and K. Elgazzar (Ontario Tech University). The paper is submitted to the IEEE Journal of Biomedical and Health Informatics.
 
 The paper cites tables and figures numbered S1–S14 and S1–S6. They are in [`online_material/Online_Material.pdf`](online_material/Online_Material.pdf).
 
@@ -38,7 +38,7 @@ To check the statistics without training, unzip `predictions.zip` into `code/run
 - **Data:** PTB-XL folds 1–8 for training, 9 for validation, 10 for testing. Inputs are at 100 Hz in mV, with each lead z-scored using training-fold statistics.
 - **Training:** one random 2.5 s crop per record per epoch, binary cross-entropy over 44 labels, AdamW (weight decay 0.01), a one-cycle learning rate (maximum 3e-3), batch size 128, gradient clipping 1.0, 20 epochs. The checkpoint with the best superclass macro-AUC on fold 9 is kept.
 - **Testing:** seven 2.5 s windows at a 1.25 s stride, averaged over each record.
-- **Statistics:** two seeds per network. Paired patient-level bootstrap with 1,000 replicates for PTB-XL, 2,000 for PTB Diagnostic and 200 for Chapman (by record). Non-inferiority margin 0.02; Benjamini–Hochberg correction across the 44 labels.
+- **Statistics:** two seeds per network. Paired patient-level bootstrap with 1,000 replicates for PTB-XL, 2,000 for PTB Diagnostic and 2,000 for Chapman (by record). Non-inferiority margin 0.02; Benjamini–Hochberg correction across the 44 labels.
 
 ## Rule-based reader and patch
 

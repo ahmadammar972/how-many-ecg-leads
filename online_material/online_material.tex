@@ -7,7 +7,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \begin{document}
-\title{Online Material for ``How Many ECG Leads Are Enough? Deep Networks, Interpretable Templates, and a Training-Free Reader, From Benchmark to Wearable Patch''}
+\title{Online Material for ``How Many ECG Leads Are Enough? Deep Networks, Interpretable Templates, and a Rule-Based Reader, From Benchmark to Wearable Patch''}
 \author{Ahmad Mousa and Khalid Elgazzar}
 \maketitle
 
@@ -140,7 +140,7 @@ PTB, inferior MI & 165 & 27\% & 25\% & 34\% & 11\% & 47\% \\
 
 \begin{table*}[!htbp]
 \centering\footnotesize
-\caption{Chapman-Shaoxing-Ningbo (45{,}150 records): macro-AUC over the 20 harmonized conditions of Table~S1 (95\% CI, record-level bootstrap, 200 replicates), paired loss vs.\ 12 leads, and detection AUC (normal: sinus rhythm as the only statement, 5{,}908 records). GaussBoost and GaussScore values were computed with an earlier version of the condition mapping and are not directly comparable with the network columns.}\label{tab:9}
+\caption{Chapman-Shaoxing-Ningbo (45{,}150 records): macro-AUC over the 20 harmonized conditions of Table~S1 (95\% CI, record-level bootstrap; 2{,}000 replicates for the networks, 200 for GaussBoost), paired loss vs.\ 12 leads, and detection AUC (normal: sinus rhythm as the only statement, 5{,}908 records). GaussBoost and GaussScore values were computed with an earlier version of the condition mapping and are not directly comparable with the network columns.}\label{tab:9}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
@@ -148,13 +148,13 @@ PTB, inferior MI & 165 & 27\% & 25\% & 34\% & 11\% & 47\% \\
 \midrule
 12 & \begin{tabular}[t]{@{}c@{}}0.893 \\ \scriptsize(0.891--0.895)\end{tabular} & -- & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.880--0.885)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.914 \\ \scriptsize(0.911--0.917)\end{tabular} & 0.802 & 0.795 & 0.749 \\
 6 limb & \begin{tabular}[t]{@{}c@{}}0.895 \\ \scriptsize(0.893--0.898)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.002 \\ \scriptsize($-$0.004--0.000)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.882--0.887)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.904 \\ \scriptsize(0.901--0.908)\end{tabular} & 0.770 & 0.771 & 0.757 \\
-6 chest & \begin{tabular}[t]{@{}c@{}}0.874 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.018--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.863)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.892 \\ \scriptsize(0.888--0.896)\end{tabular} & 0.787 & 0.784 & 0.683 \\
+6 chest & \begin{tabular}[t]{@{}c@{}}0.874 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.017--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.863)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.892 \\ \scriptsize(0.888--0.896)\end{tabular} & 0.787 & 0.784 & 0.683 \\
 4: I, II, III, V2 & \begin{tabular}[t]{@{}c@{}}0.897 \\ \scriptsize(0.894--0.899)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.003 \\ \scriptsize($-$0.005--$-$0.002)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.887 \\ \scriptsize(0.884--0.889)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.907 \\ \scriptsize(0.905--0.911)\end{tabular} & 0.776 & 0.773 & 0.722 \\
 3: I, II, V2 & \begin{tabular}[t]{@{}c@{}}0.895 \\ \scriptsize(0.893--0.897)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.002 \\ \scriptsize($-$0.003--0.000)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.885 \\ \scriptsize(0.882--0.887)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.902 \\ \scriptsize(0.899--0.905)\end{tabular} & 0.770 & 0.769 & 0.742 \\
-2: I, II & \begin{tabular}[t]{@{}c@{}}0.896 \\ \scriptsize(0.894--0.898)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.003 \\ \scriptsize($-$0.005--$-$0.001)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.887 \\ \scriptsize(0.885--0.889)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.897--0.904)\end{tabular} & 0.771 & 0.768 & 0.760 \\
-2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.017--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.863 \\ \scriptsize(0.861--0.866)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.869--0.877)\end{tabular} & 0.758 & 0.756 & 0.689 \\
-1: II & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.879--0.884)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.009--0.014)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.870--0.875)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.870 \\ \scriptsize(0.866--0.874)\end{tabular} & 0.758 & 0.755 & 0.745 \\
-1: I & \begin{tabular}[t]{@{}c@{}}0.871 \\ \scriptsize(0.869--0.874)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.022 \\ \scriptsize(0.019--0.025)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.863)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.859 \\ \scriptsize(0.855--0.864)\end{tabular} & 0.739 & 0.751 & 0.719 \\
+2: I, II & \begin{tabular}[t]{@{}c@{}}0.896 \\ \scriptsize(0.894--0.899)\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-$0.003 \\ \scriptsize($-$0.005--$-$0.001)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.887 \\ \scriptsize(0.885--0.889)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.901 \\ \scriptsize(0.897--0.904)\end{tabular} & 0.771 & 0.768 & 0.760 \\
+2: I, V2 & \begin{tabular}[t]{@{}c@{}}0.875 \\ \scriptsize(0.872--0.877)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.019 \\ \scriptsize(0.016--0.021)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.863 \\ \scriptsize(0.861--0.866)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.869--0.877)\end{tabular} & 0.758 & 0.756 & 0.689 \\
+1: II & \begin{tabular}[t]{@{}c@{}}0.882 \\ \scriptsize(0.879--0.885)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.011 \\ \scriptsize(0.009--0.014)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.873 \\ \scriptsize(0.870--0.875)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.870 \\ \scriptsize(0.866--0.874)\end{tabular} & 0.758 & 0.755 & 0.745 \\
+1: I & \begin{tabular}[t]{@{}c@{}}0.871 \\ \scriptsize(0.869--0.874)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.022 \\ \scriptsize(0.019--0.025)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.861 \\ \scriptsize(0.858--0.864)\end{tabular} & \begin{tabular}[t]{@{}c@{}}0.859 \\ \scriptsize(0.855--0.864)\end{tabular} & 0.739 & 0.751 & 0.719 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -163,7 +163,7 @@ PTB, inferior MI & 165 & 27\% & 25\% & 34\% & 11\% & 47\% \\
 \clearpage
 \footnotesize
 \begin{longtable}{@{}p{0.06\textwidth}p{0.74\textwidth}p{0.14\textwidth}@{}}
-\caption{The training-free reader's rules, as implemented and as prepared for clinical review. Each criterion is a fuzzy set whose degree ramps linearly across a narrow band around the guideline value (Section V-A of the main text). Rules 1.1--1.2 check technical quality; O1--O4 give the overall class.}\label{tab:s7}\\
+\caption{The rule-based reader's rules, as implemented and as prepared for clinical review. Each criterion is a fuzzy set whose degree ramps linearly across a narrow band around the guideline value (Section V-A of the main text). Rules 1.1--1.2 check technical quality; O1--O4 give the overall class.}\label{tab:s7}\\
 \toprule
 \textbf{Rule} & \textbf{Condition and statement} & \textbf{Severity} \\
 \midrule
@@ -289,7 +289,7 @@ O4 & ELSE Normal ECG & Normal \\
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Training-free reader, one-vs-rest AUC per PTB-XL statement (test fold), scored by the degree of the matching finding. 0.50: the reader never reports the finding on that lead set. $^\ast$12-lead LBBBs were mostly labeled RBBB (main text, Section V-B).}\label{tab:s11}
+\caption{Rule-based reader, one-vs-rest AUC per PTB-XL statement (test fold), scored by the degree of the matching finding. 0.50: the reader never reports the finding on that lead set. $^\ast$12-lead LBBBs were mostly labeled RBBB (main text, Section V-B).}\label{tab:s11}
 \begin{tabular}{@{}lrccccc@{}}
 \toprule
 \textbf{Statement} & \textbf{n} & \textbf{12} & \textbf{I, II, V2} & \textbf{I, II} & \textbf{II} & \textbf{I} \\
@@ -338,7 +338,7 @@ I & \begin{tabular}[t]{@{}c@{}}0.99 \scriptsize(0.98--0.99)\\ \scriptsize $-0.1 
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig7_ptbxl_playback.png}
-\caption{Real screenshots of PTB-XL test records loaded into the app as database files (named on screen), read by the training-free reader. (a) AF on one lead: found. (b) Complete RBBB on one lead: missed, QRS 98 ms in lead II. (c) The same record on twelve leads: RBBB found; the Logic tab shows each finding with its fuzzy degree. (d) LAFB on twelve leads: missed, axis $-28^\circ$, just short of the $-30^\circ$ cut-off. Records were chosen without looking at the reader's output.}\label{fig:s2}
+\caption{Real screenshots of PTB-XL test records loaded into the app as database files (named on screen), read by the rule-based reader. (a) AF on one lead: found. (b) Complete RBBB on one lead: missed, QRS 98 ms in lead II. (c) The same record on twelve leads: RBBB found; the Logic tab shows each finding with its fuzzy degree. (d) LAFB on twelve leads: missed, axis $-28^\circ$, just short of the $-30^\circ$ cut-off. Records were chosen without looking at the reader's output.}\label{fig:s2}
 \end{figure*}
 
 \begin{figure}[!htbp]
@@ -351,7 +351,7 @@ I & \begin{tabular}[t]{@{}c@{}}0.99 \scriptsize(0.98--0.99)\\ \scriptsize $-0.1 
 \clearpage
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Training-free reader, abnormal vs.\ normal, PTB-XL test fold at 500 Hz (95\% CI, patient-level bootstrap; loss paired against 12 leads). Screen: Borderline or worse is positive; strict: Abnormal or worse.}\label{tab:s13}
+\caption{Rule-based reader, abnormal vs.\ normal, PTB-XL test fold at 500 Hz (95\% CI, patient-level bootstrap; loss paired against 12 leads). Screen: Borderline or worse is positive; strict: Abnormal or worse.}\label{tab:s13}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -390,7 +390,7 @@ II & 0.681 & 0.684 & 0.003 ($-$0.005 to 0.011) \\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/fig8_reader_leadsets.pdf}
-\caption{Training-free reader on the PTB-XL test fold. (a) Abnormal vs.\ normal AUC by lead set; dashed: 12 leads. (b) With the noise measured on our patch added, and with 13\% of samples removed in 8-sample blocks as on the twelve-lead link.}\label{fig:s4}
+\caption{Rule-based reader on the PTB-XL test fold. (a) Abnormal vs.\ normal AUC by lead set; dashed: 12 leads. (b) With the noise measured on our patch added, and with 13\% of samples removed in 8-sample blocks as on the twelve-lead link.}\label{fig:s4}
 \end{figure}
 
 \begin{figure}[!htbp]
